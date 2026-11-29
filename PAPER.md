@@ -1,5 +1,7 @@
 # Five repelling particles on a sphere can break both conjectured ground-state symmetries
 
+**Qiwei Zhang**
+
 Research manuscript · 29 November 2026 · Preprint for independent review
 
 ## Abstract

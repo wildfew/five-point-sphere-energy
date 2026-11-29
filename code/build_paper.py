@@ -41,7 +41,7 @@ LANGUAGE
 \begin{document}
 {\raggedright\fontsize{TITLESIZE}{28}\selectfont\bfseries TITLE\par}
 \vspace{0.4em}
-{\small EDITION\par}
+BYLINE{\small EDITION\par}
 \vspace{0.3em}
 """
 
@@ -61,9 +61,10 @@ def edition_source(lang, pandoc):
     source = ROOT / ("PAPER.zh-CN.md" if chinese else "PAPER.md")
     lines = source.read_text(encoding="utf-8").splitlines()
     title = lines[0].removeprefix("# ").strip()
-    # The input's first paragraph gives the edition date and optional links to
-    # companion material. Use the dated title block in this stand-alone edition.
+    # The front matter may begin with a bold author byline after the title.
     start = next(i for i, line in enumerate(lines) if line.startswith("## "))
+    byline = re.match(r"\*\*([^*\n]+)\*\*(?:\n|$)", "\n".join(lines[1:start]).lstrip())
+    author = byline[1] if byline else ""
     body = "\n".join(lines[start:]) + "\n"
     body = re.sub(r"\\\x60([A-Za-z][A-Za-z0-9_.]+)\\\x60", lambda m: "\x60"+m[1]+"\x60", body)
     if not chinese:
@@ -99,10 +100,14 @@ def edition_source(lang, pandoc):
     if chinese:
         latex = latex.replace(r"\includegraphics[width=\linewidth]",r"\includegraphics[width=0.93\linewidth]")
     preamble = PREAMBLE
-    if not chinese:
+    if chinese:
+        preamble = preamble.replace(r"\setlength{\parskip}{0.38em", r"\setlength{\parskip}{0.25em")
+    else:
         preamble = preamble.replace("left=24mm,right=24mm,top=21mm,bottom=22mm",
                                     "left=23mm,right=23mm,top=20mm,bottom=20mm")
+    printed_author = f"{{\\large {author}\\par}}\n\\vspace{{0.25em}}\n" if author else ""
     prepared = (preamble.replace("LANGUAGE", (CHINESE+"\n" if chinese else "") + r"\linespread{0.965}")
+                .replace("pdfauthor={}", f"pdfauthor={{{author}}}").replace("BYLINE", printed_author)
                 .replace("TITLESIZE","21.5" if chinese else "24").replace("TITLE",title).replace("EDITION",date))
     if "OpenAI Codex" not in body:
         if chinese:
