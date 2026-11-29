@@ -1,0 +1,17 @@
+{
+  "script": "figures/plot_crossover.py",
+  "exit_code": 0,
+  "interpreter": "CPython 3.10.9",
+  "versions": {"numpy":"1.23.1","scipy":"1.11.2","matplotlib":"3.5.3"},
+  "parameter_range": [0.004,3],
+  "geometric_grid_points": 240,
+  "grid_tolerance": 0.0003,
+  "extra_checks": 8,
+  "extra_check_tolerance": 0.000002,
+  "png_dimensions": [2379,988],
+  "independent_rerender_matches_original_pixels": true,
+  "rgba_sha256": "a055fe4999378b3ddd1943be8c8cd709ad5421228a238a12d411b4014f966b28",
+  "png_sha256": "93f36aeb84aa98c01aaa5ef1e24a75a66bc73eed8a0f3b11b47aeb077730083b",
+  "pdf_rgb_sha256_at_144_dpi": "1869aad5abde5fd460ef7ea91ff2dd14922b7c263a7665b28e49c440f0df490c"
+}
+

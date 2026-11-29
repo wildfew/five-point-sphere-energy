@@ -1,0 +1,5 @@
+# Versions used to regenerate the figure with CPython 3.10.
+matplotlib==3.5.3
+numpy==1.23.1
+scipy==1.11.2
+

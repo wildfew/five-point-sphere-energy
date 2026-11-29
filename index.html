@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>球面五点基态 · 研究记录</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1.25rem;color:#192d32}h1,h2{line-height:1.25}a{color:#176c75}img{width:100%;height:auto}section{border-top:1px solid #cdd7d7;margin-top:1.3rem}td,th{padding:.4rem;text-align:left}table{border-collapse:collapse}td,th{border-bottom:1px solid #dfe6e6}</style>
+<main><h1>球面五点基态</h1><p>2006 年五点构型猜想的反例与双尺度相变 · 2026 年 11 月 29 日</p>
+<nav><a href="en/paper.pdf">英文全文 PDF</a> · <a href="zh/paper.pdf">中文简稿 PDF</a> · <a href="PAPER.md">English manuscript</a> · <a href="TWO-SCALE.md">双尺度定理</a> · <a href="EQUAL-WEIGHTS.md">相变阈值</a> · <a href="verification/README.md">验证记录</a></nav>
+<p>Lean 已检验整个权重闭区间、三种尺度下的全局下确界极限，以及等权相变的临界点和两侧导数。<a href="lean/GlobalFive.lean">全局极限定理</a> · <a href="lean/PhasePhysical.lean">相变定理</a>。</p>
+<img alt="有限五点反例的两条纬度及等权极限能量曲线" src="figures/five_point_crossover.png">
+<section><h2>候选问题与证据</h2><table><thead><tr><th>问题</th><th>状态及证据</th></tr></thead><tbody>
+<tr><td>球面五点的两族基态</td><td>原猜想已有严格反例。<a href="https://arxiv.org/html/1003.3053">ICM 猜想 3.1</a> · <a href="code/certificate.py">有理数证书</a> · <a href="verification/lean.json">编译记录</a>。有限参数真正基态的精确坐标仍未知。</td></tr>
+<tr><td>精细 BMV 下界</td><td>一般矩阵和任意字长的完整下界仍缺证明。本研究记录只将它作为备选。<a href="https://oqp.iqoqi.oeaw.ac.at/refinement-of-the-bessis-moussa-villani-conjecture">原问题</a></td></tr>
+<tr><td>Lieb 永久式支配</td><td>既有子群结论与候选反例尚未覆盖任意半正定矩阵。<a href="https://doi.org/10.1512/iumj.1967.16.16008">原始论文</a></td></tr>
+<tr><td>球形颗粒卡塞与超均匀性</td><td>三维面心立方单球替换未产生新反例。无限体积的边界条件亦须单独论证。<a href="https://doi.org/10.1103/PhysRevE.68.041113">2003 年表述</a></td></tr>
+</tbody></table></section><p><a href="RESEARCH_LOG.md">文献检索、已有方法与标杆比较</a> · <a href="verification/certificate.json">精确算术运行结果</a></p></main></html>

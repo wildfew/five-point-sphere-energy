@@ -1,0 +1,87 @@
+name = "fivepoint"
+version = "0.1.0"
+defaultTargets = ["All"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "Attainment"
+[[lean_lib]]
+name = "CompactFive"
+[[lean_lib]]
+name = "CompletelyMonotone"
+[[lean_lib]]
+name = "Counterexample"
+[[lean_lib]]
+name = "EndpointRecovery"
+[[lean_lib]]
+name = "Five"
+[[lean_lib]]
+name = "FiveRiesz"
+[[lean_lib]]
+name = "GeometryLimit"
+[[lean_lib]]
+name = "GeometryLimitClassification"
+[[lean_lib]]
+name = "GlobalFive"
+[[lean_lib]]
+name = "GroundBranches"
+[[lean_lib]]
+name = "GroundLimit"
+[[lean_lib]]
+name = "GroundUpper"
+[[lean_lib]]
+name = "KernelLimit"
+[[lean_lib]]
+name = "PhaseBracket"
+[[lean_lib]]
+name = "PhaseCore"
+[[lean_lib]]
+name = "PhaseMinimum"
+[[lean_lib]]
+name = "PhaseOptimizers"
+[[lean_lib]]
+name = "PhasePhysical"
+[[lean_lib]]
+name = "PhaseRoot"
+[[lean_lib]]
+name = "PhaseSlope"
+[[lean_lib]]
+name = "PhaseTransition"
+[[lean_lib]]
+name = "PhysicalKernel"
+[[lean_lib]]
+name = "PhysicalPotential"
+[[lean_lib]]
+name = "Recovery"
+[[lean_lib]]
+name = "RelabelFive"
+[[lean_lib]]
+name = "ShapeBridge"
+[[lean_lib]]
+name = "ShapeDefs"
+[[lean_lib]]
+name = "ShapeReduction"
+[[lean_lib]]
+name = "SphereFive"
+[[lean_lib]]
+name = "SquareFrame"
+[[lean_lib]]
+name = "SquareLimit"
+[[lean_lib]]
+name = "SquareOrientation"
+[[lean_lib]]
+name = "SquarePatchLower"
+[[lean_lib]]
+name = "SquareScaling"
+[[lean_lib]]
+name = "TriangleFrame"
+[[lean_lib]]
+name = "TriangleLimit"
+[[lean_lib]]
+name = "WeightInterval"
+[[lean_lib]]
+name = "All"

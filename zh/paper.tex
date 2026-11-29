@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc,xcolor}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}
+  {\setCJKmainfont[BoldFont=SimHei]{SimSun}}
+  {\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}}
+\xeCJKsetup{PunctStyle=kaiming}
+
+\linespread{0.965}
+\usepackage{hyperref}
+\definecolor{linkink}{HTML}{16536B}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=linkink,linkcolor=linkink,
+ pdfauthor={},pdftitle={两种排斥尺度打破五个球面粒子的基态对称性},pdfsubject={Five-point energy minimization on the sphere}}
+\urlstyle{same}
+\graphicspath{{../figures/}{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.38em plus 0.10em minus 0.08em}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{1}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\LTpre}{0.3em}
+\setlength{\LTpost}{0.3em}
+\raggedbottom
+\begin{document}
+{\raggedright\fontsize{21.5}{28}\selectfont\bfseries 两种排斥尺度打破五个球面粒子的基态对称性\par}
+\vspace{0.4em}
+{\small 中文速读稿 · 2026 年 11 月 29 日\par}
+\vspace{0.3em}
+\section{摘要}\label{ux6458ux8981}
+
+2006 年，Ballinger、Blekherman、Cohn、Giansiracusa、Kelly 和 Schürmann 猜测，单位球面上五个相同粒子在任意完全单调排斥势下，总能取正三角双锥或某个高度的正四棱锥作为最低能量构型。Cohn 于 2010 年国际数学家大会将其列为猜想 3.1。本文给出一个明确反例。势由两项正的反幂组成，五个点的坐标已知。借助有理数不等式可以同时排除所有四棱锥高度和三角双锥。事实上，整个混合权重区间内，任何真正的基态都不含对跖点对，也不含四个构成正方形的粒子。进一步地，本文求出了两种排斥尺度同时增大时的全局最低能量极限，并确定了等权情形的一次跃迁。
+
+\section{1. 原猜想与反例}\label{ux539fux731cux60f3ux4e0eux53cdux4f8b}
+
+设 \(v_1,\dots,v_5\in S^2\)，以 \(s_{ij}=\|v_i-v_j\|^2\) 表示平方弦长，以 \(g_{ij}=v_i\cdot v_j\) 表示内积。因此 \(s_{ij}=2(1-g_{ij})\)。能量按十个无序点对求和。原猜想允许每次改变势函数时重新选择四棱锥的高度。要证伪它，必须在同一个势下，用同一组点击败全部高度及正三角双锥。\href{https://arxiv.org/pdf/math/0611451v1}{2006 年原文，第 12 页} · \href{https://arxiv.org/html/1003.3053}{ICM 猜想 3.1}
+
+\textbf{定理 1。} 令 \[
+V_w(s)=(2/s)^{10}+w(2/s)^{64},\qquad 3/10\le w\le2/5.
+\] 取北极 \((0,0,1)\)，再取下列四点： \[
+(\pm\sqrt{1-x^2},0,-x),\quad(0,\pm\sqrt{1-y^2},-y),
+\qquad x=1/50,\quad y=1/5.
+\] 这五点的能量比任意含一对对跖点的构型、任意含四个正方形顶点的构型都低超过 \(3/1000\)。由于 \[
+(-1)^j\frac{d^j}{ds^j}s^{-n}=n(n+1)\cdots(n+j-1)s^{-n-j}>0,
+\] 这里的势在整个 \(s>0\) 上都严格完全单调。碰撞时能量发散，因而最低能量必由五个互异点取得。
+
+取 \(w=1/3\) 时，能量对比如下。表中最后一行是对连续无穷多个高度都成立的下界。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+构型 & 能量或能量下界，保留九位小数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+本文给出的五点 & 8.040675755 \\
+正三角双锥 & 8.053001152 \\
+任意高度的正四棱锥 & \(\ge 8.076638281\) \\
+\end{longtable}
+}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\includegraphics[width=0.93\linewidth]{five_point_crossover.pdf}
+\end{center}
+{\small 左图的两对粒子分别位于 \(z=-0.02\) 和 \(z=-0.20\)。它们与北极之间的作用只取决于各自的高度，两对粒子之间的四项作用却取决于高度的乘积。同等地下移四个粒子，会使后一类作用增长过快。分开移动两对粒子，就能在两种排斥尺度之间取得更低的总能量。右图绘出等权情形的精确极限公式。图中曲线的数值计算与定理证明分别记录。作图代码（配套文件 \texttt{figures/plot\_crossover.py}）\par}
+\end{minipage}\par
+
+\section{2. 对所有高度的严格证明}\label{ux5bf9ux6240ux6709ux9ad8ux5ea6ux7684ux4e25ux683cux8bc1ux660e}
+
+记 \(f(t)=V_w(2(1-t))\)。上述五点的十个内积逐项相加，得到 \[
+P(x,y)=2f(-x)+2f(-y)+4f(xy)+f(2x^2-1)+f(2y^2-1).
+\] 正三角双锥对应于 \(P(0,1/2)\)。任取对跖点 \(\pm u\)，它们与另一个点 \(v\) 的作用至少为 \(2f(0)\)，因为 \(f\) 为凸函数。剩下三个点的三个内积之和至少为 \(-3/2\)，这是把三点向量和的模平方展开得到的。再用一次凸性和单调性，其三项能量至少为 \(3f(-1/2)\)。故任意带对跖点的构型，能量都至少为正三角双锥的 \(f(-1)+6f(0)+3f(-1/2)\)。
+
+写 \(S(r)=P(r,r)\)，其中 \(-1<r<1\)。令 \(w_{10}=1\)，\(w_{64}=w\)，\(d_n=4+2^{1-n}\)。直接合并正方形的对边点对后得到 \[
+S(r)=\sum_{n\in\{10,64\}}w_n\big[4(1+r)^{-n}+d_n(1-r^2)^{-n}\big].
+\] 取有理数 \(h=1/15\)，并记 \[
+A=4\sum_n w_n n(1+h)^{-n-1},\qquad B=\sum_n w_n d_n n(1-h^2)^{-n-1}.
+\] 函数 \(v^{-n}\) 在正半轴上处处位于切线上方。分别在 \(1+h\) 和 \(1-h^2\) 作切线，对 \(1+r\) 和 \(1-r^2\) 使用这两个下界，再对所得二次式配方，即得对一切实数高度同时有效的估计 \[
+S(r)\ge S(h)-A(r-h)+B(r^2-h^2)
+\ge L(w):=S(h)-\frac{(A-2Bh)^2}{4B}.
+\] 如果第五个点偏离正方形的轴，四个顶点的平均向量仍等于正方形中心 \(z n\)。它与任意单位向量的内积至少为 \(-|z|\)。再由 Jensen 不等式，四项能量至少为 \(4f(-|z|)\)，所以偏轴也无法逃过这个下界。
+
+设 \(E_*=P(1/50,1/5)\)，\(E_T=P(0,1/2)\)。下表全部是严格的有理数不等式。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrr@{}}
+\toprule\noalign{}
+\(w\) & \(E_T-E_*\) & \(L(w)-E_*\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(3/10\) & \(>3/1000\) & \(>43/1000\) \\
+\(1/3\) & \(>12/1000\) & \(>35/1000\) \\
+\(2/5\) & \(>30/1000\) & \(>3/1000\) \\
+\end{longtable}
+}
+
+代入上述公式，交叉相乘正分母即可复算。固定任一竞争构型时，它与这五点的能量差是 \(w\) 的仿射函数，两端的下界便对整个权重区间成立。这完成了原猜想的反证。证明无须假定反例本身达到了全局最低能量。整数算术证书（配套文件 \texttt{code/certificate.py}） · Lean 验证范围（配套文件 \texttt{verification/README.md}）
+
+还有一个关于真正基态的推论。三重旋转对称要求五点中有两个轴上极点，四重旋转要求有一个正方形，五重旋转要求五点构成纬圈上的正五边形。最后一种情况下相邻内积至少为 \(\cos(2\pi/5)>1/4\)，仅相邻五项就超过反例能量。两个不同的二重旋转若能共存而不产生更高阶旋转，则生成一个四阶群，其球面轨道数目按点计均为偶数。五点集合排除了这种可能。因此基态至多保留一条二重旋转轴。
+
+\section{3. 两种作用尺度如何决定全局最低能量}\label{ux4e24ux79cdux4f5cux7528ux5c3aux5ea6ux5982ux4f55ux51b3ux5b9aux5168ux5c40ux6700ux4f4eux80fdux91cf}
+
+令 \(H_t(g)=e^{tg}\) 或 \(H_t(g)=(1-g)^{-t}\)。它们分别是按正交点对归一化的高斯势与 Riesz 势。取 \(w>0\)，定义 \[
+M(p,K;w)=\min_X\sum_{i<j}\{H_p(g_{ij})+w H_K(g_{ij})\},
+\qquad K\ge p\to\infty.
+\] 两种尺度可以分别选用不同的核。最小值遍历三维空间单位球面上的所有五点构型。
+
+\textbf{定理 2。} 若 \(K/p^2\to0\)，则 \(M\to4+4w\)。若 \(K/p^2\to\infty\)，则 \(M\to6+4w\)。若 \(K/p^2\to c\in(0,\infty)\)，则 \[
+M\ \longrightarrow\
+4+\inf_{a,b\ge0}\left(2e^{-a}+2e^{-b}+4w e^{cab}\right).
+\] 这里的 \(a,b\) 表示两个基底点对在较慢尺度下向南移动的深度。固定 \(u=ab\) 后，括号内的优化可以严格化成一个变量的问题。
+
+下界的难点是球面上的任意五点原本不具备这两对结构。能量有界迫使所有正内积至多为 \(O(1/K)\)。在收敛子序列上，极限 Gram 矩阵的非对角元均不为正。按负内积分块，维数约束只允许两种情形。一种是对跖点对与一个平面三角形，另一种是两条正交轴上的两对对跖点和一个极点。第一种情形中，用三角形的重心坐标给六个交叉内积加权，得到比四更大的快尺度能量下界。第二种情形中，令 \(U,V\) 为两个点对的平均向量。四条交叉边的平均内积为 \(U\cdot V\)，其沿赤道的误差可控到 \(O(K^{-2})\)，使首项取决于两个法向深度的乘积。这给出定理中的 \(e^{cab}\)。反方向用两个明确的纬度即可实现每个有限的候选值。英文全文附录 A
+
+在 \(K/p^2\to\infty\) 且 \(w=1\) 时，两种原猜想构型中的最低能量趋于 \textbf{12}，全部五点构型中的真正最低能量趋于 \textbf{10}。此时每个首项最优序列的极限外形仍是赤道正方形加一个极点，只是两对粒子靠近赤道的速度不同。取任意正的慢尺度混合，只要其指数落在 \([a_K,b_K]\)、\(a_K\to\infty\)、\(b_K/\sqrt K\to0\)，且总权重趋于 \(m>0\)，同一论证给出精确极限 \(6m+4w\)。
+
+等权时，极限能量在 \(c\) 约为 \(0.1277363\) 处发生一次跃迁。阈值以下是两对同深度的分支，阈值以上能量保持为 10。这个结论由极值公式推出，数值图仅作说明。另外，在 \(c=10,w=1/1000\) 附近，极值公式的最优深度必定是两个互异、有限的正数。英文全文附录 B
+
+\section{4. 文献位置与验证范围}\label{ux6587ux732eux4f4dux7f6eux4e0eux9a8cux8bc1ux8303ux56f4}
+
+Schwartz 已经证明了库仑势五电子问题，并研究了单项 Riesz 势发生构型转换的区间。Bondarenko、Hardin 和 Saff 已证明单项大指数 Riesz 势的赤道正方形极限。本文处理的全称猜想允许正的混合势。与技术路线最接近的是 Kryvonos、Liehr 和 Taylor 的八点结果，他们已用两种作用尺度和相对点对的错位推翻了另一个正方反棱柱猜想。本文沿用有先例的几何思想，所得五点反例排除了两个完整构型族，并给出了新的全局双尺度能量公式。\href{https://arxiv.org/abs/2301.05090}{Schwartz} · \href{https://arxiv.org/html/1212.6211}{Bondarenko、Hardin 与 Saff} · \href{https://arxiv.org/html/2609.22077v1}{八点先例，第 8 节}
+
+这是一份供独立复核的研究手稿。Lean 定理 \texttt{FiveWeightInterval.physicalInterval} 检查了整个闭区间、任意阶导数、十个实际平方距离、所有四棱锥高度，以及严格大于 \(3/1000\) 的统一能量差。任意对跖点对和斜置正方形的归约见正文。三个尺度区间中的全局下确界极限，包括针对任意五点构型的下界，均已由 Lean 验证。等权变分问题的唯一临界点和两侧导数也已验证。英文全文附录给出数学推导，验证报告列出对应的定理。研究与优先权记录（配套文件 \texttt{RESEARCH\_LOG.md}） · 验证报告（配套文件 \texttt{verification/README.md}）
+
+OpenAI Codex 参与文献检索、构型构造、证明推导与写作、验证代码编写、制图和实际运行检查。文中计算使用给定的精确坐标和势函数，未使用外部测量数据。
+
+\end{document}

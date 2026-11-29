@@ -1,0 +1,25 @@
+name: Check the mathematical certificates
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute the rational certificate
+        run: |
+          python3 code/certificate.py > /tmp/five-certificate.json
+          python3 -c "import json; assert json.load(open('/tmp/five-certificate.json')) == json.load(open('verification/certificate.json'))"
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+          build: true
+      - name: Recheck all declarations in a clean proof directory
+        run: python3 code/verify_lean.py --json /tmp/five-lean.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel-transcript
+          path: /tmp/five-lean.json
+
