@@ -1,0 +1,13 @@
+{
+  "title": "Energy minimization for five points on the sphere",
+  "creators": [{"name": "Zhang, Qiwei"}],
+  "description": "<p>English V2 preprint and verification materials. An explicit five-point configuration refutes Conjecture 3.1 in Henry Cohn's ICM 2010 survey for a mixture of inverse powers with exponents 10 and 64. At mixing weight 1/3, the manuscript determines the unique global ground state up to proper rotation and relabeling and encloses its minimum energy, approximately 8.037909620208753. The manuscript also gives the three two-scale limiting energy regimes and the equal-weight phase transition.</p><p>The archive includes the manuscript, source, figures, exact integer-interval certificate, and Lean verification records. The reported finite classification check uses native_decide and relies on Lean's compiler. The full kernel-only replay remains pending.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-11-30",
+  "version": "v2",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": ["spherical energy minimization", "Riesz energy", "discrete geometry", "phase transitions", "Lean formal verification"]
+}
