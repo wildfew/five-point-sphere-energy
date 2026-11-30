@@ -1,0 +1,63 @@
+{
+  "compiler": "Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "certificate_sha256": "76b864a2361fe3a2d632da466596bf9bae829589860fe46da016b6acf742eb01",
+  "prefix_encoding_sha256": "444d42dac1242f213e786dda38ba4f8f704d811ae5244a44fb1c939d46949951",
+  "nodes": 296665,
+  "runs": [
+    {
+      "source": "FiniteTreeNative.lean",
+      "sha256": "3b6689235cb48328731d9dac846959439b6a179852bc95c30d6897affe6189b3",
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "--root",
+        "<stage>",
+        "-o",
+        "<stage>/FiniteTreeNative.olean",
+        "<stage>/FiniteTreeNative.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveFiniteNative.tree' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]"
+      ],
+      "axioms": [
+        "Lean.ofReduceBool",
+        "Lean.trustCompiler",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "source": "FiniteGlobalNative.lean",
+      "sha256": "8b5343ca4a1b580ae86e862fe9c62aea32bdd18867d5798ce5db4cfb50fab53e",
+      "command": [
+        "lean",
+        "-j1",
+        "-s",
+        "65536",
+        "--root",
+        "<stage>",
+        "-o",
+        "<stage>/FiniteGlobalNative.olean",
+        "<stage>/FiniteGlobalNative.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveFiniteNative.classification' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Lean.ofReduceBool,",
+        " Lean.trustCompiler,",
+        " Quot.sound]"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Lean.trustCompiler",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

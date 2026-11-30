@@ -18,6 +18,112 @@ name = "Counterexample"
 [[lean_lib]]
 name = "EndpointRecovery"
 [[lean_lib]]
+name = "FiniteAngles"
+[[lean_lib]]
+name = "FiniteAttainment"
+[[lean_lib]]
+name = "FiniteCongruence"
+[[lean_lib]]
+name = "FiniteCore"
+[[lean_lib]]
+name = "FiniteCoverActualData"
+[[lean_lib]]
+name = "FiniteCoverArithmetic"
+[[lean_lib]]
+name = "FiniteCoverBounds"
+[[lean_lib]]
+name = "FiniteCoverCache"
+[[lean_lib]]
+name = "FiniteCoverChart"
+[[lean_lib]]
+name = "FiniteCoverDomain"
+[[lean_lib]]
+name = "FiniteCoverError"
+[[lean_lib]]
+name = "FiniteCoverFace"
+[[lean_lib]]
+name = "FiniteCoverHeight"
+[[lean_lib]]
+name = "FiniteCoverHeightMinor"
+[[lean_lib]]
+name = "FiniteCoverHeightScale"
+[[lean_lib]]
+name = "FiniteCoverInteraction"
+[[lean_lib]]
+name = "FiniteCoverInteractionBounds"
+[[lean_lib]]
+name = "FiniteCoverInteractionLeaf"
+[[lean_lib]]
+name = "FiniteCoverInteractionRows"
+[[lean_lib]]
+name = "FiniteCoverLeafGeometry"
+[[lean_lib]]
+name = "FiniteCoverPhysical"
+[[lean_lib]]
+name = "FiniteCoverPhysicalGeometry"
+[[lean_lib]]
+name = "FiniteCoverPotential"
+[[lean_lib]]
+name = "FiniteCoverReplay"
+[[lean_lib]]
+name = "FiniteCoverSupport"
+[[lean_lib]]
+name = "FiniteCoverSupportSum"
+[[lean_lib]]
+name = "FiniteCoverTree"
+[[lean_lib]]
+name = "FiniteCoverTrigData"
+[[lean_lib]]
+name = "FiniteCoverVerified"
+[[lean_lib]]
+name = "FiniteFlatten"
+[[lean_lib]]
+name = "FiniteGeometry"
+[[lean_lib]]
+name = "FiniteGeometryAngles"
+[[lean_lib]]
+name = "FiniteGeometryChart"
+[[lean_lib]]
+name = "FiniteGeometryCoverage"
+[[lean_lib]]
+name = "FiniteGeometryFrame"
+[[lean_lib]]
+name = "FiniteGeometryLinearization"
+[[lean_lib]]
+name = "FiniteGeometryResiduals"
+[[lean_lib]]
+name = "FiniteGeometrySeries"
+[[lean_lib]]
+name = "FiniteGeometryTaylor"
+[[lean_lib]]
+name = "FiniteGeometryTaylorDomain"
+[[lean_lib]]
+name = "FiniteGeometryTaylorRounding"
+[[lean_lib]]
+name = "FiniteGeometryTaylorSpec"
+[[lean_lib]]
+name = "FiniteGeometryTrig"
+[[lean_lib]]
+name = "FiniteGlobal"
+[[lean_lib]]
+name = "FiniteGlobalAssembly"
+[[lean_lib]]
+name = "FiniteLocalAnalysis"
+[[lean_lib]]
+name = "FiniteLocalBasin"
+[[lean_lib]]
+name = "FiniteLocalModel"
+[[lean_lib]]
+name = "FiniteLocalNumbers"
+[[lean_lib]]
+name = "FiniteLocalRoot"
+[[lean_lib]]
+name = "FiniteRotation"
+[[lean_lib]]
+name = "FiniteTransverse"
+[[lean_lib]]
+name = "FiniteTrial"
+[[lean_lib]]
 name = "Five"
 [[lean_lib]]
 name = "FiveRiesz"

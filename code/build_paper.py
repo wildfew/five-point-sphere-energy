@@ -1,12 +1,11 @@
-"""Build en/paper.{tex,pdf} and zh/paper.{tex,pdf} from the Markdown originals.
+"""Build en/paper.{tex,pdf} from PAPER.md.
 
 Run "python code/build_paper.py" with Pandoc and Tectonic on PATH. Both
 executables can also be supplied by path. Tectonic resolves its standard TeX
-bundle on first use. The Chinese edition uses the Windows SimSun and SimHei
-faces when available and otherwise requests the open Fandol family.
+bundle on first use.
 
 To compile the TeX directly, keep the supplied figures/ directory next to the
-edition directory, change into en/ or zh/ and run "tectonic paper.tex".
+en/ directory, change into en/ and run "tectonic paper.tex".
 """
 import argparse
 from pathlib import Path
@@ -18,14 +17,14 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
-\usepackage[left=24mm,right=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage[left=23mm,right=23mm,top=20mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,calc,xcolor}
 \usepackage{fontspec}
-LANGUAGE
+\linespread{0.965}
 \usepackage{hyperref}
 \definecolor{linkink}{HTML}{16536B}
 \hypersetup{unicode=true,colorlinks=true,urlcolor=linkink,linkcolor=linkink,
- pdfauthor={},pdftitle={TITLE},pdfsubject={Five-point energy minimization on the sphere}}
+ pdfauthor={},pdftitle={TITLE},pdfsubject={SUBJECT}}
 \urlstyle{same}
 \graphicspath{{../figures/}{figures/}}
 \setlength{\parindent}{0pt}
@@ -39,48 +38,42 @@ LANGUAGE
 \setlength{\LTpost}{0.3em}
 \raggedbottom
 \begin{document}
-{\raggedright\fontsize{TITLESIZE}{28}\selectfont\bfseries TITLE\par}
+{\raggedright\fontsize{24}{28}\selectfont\bfseries TITLE\par}
 \vspace{0.4em}
-BYLINE{\small EDITION\par}
+SUBTITLEBYLINE{\small EDITION\par}
 \vspace{0.3em}
 """
 
-CHINESE = r"""\usepackage{xeCJK}
-\IfFontExistsTF{SimSun}
-  {\setCJKmainfont[BoldFont=SimHei]{SimSun}}
-  {\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}}
-\xeCJKsetup{PunctStyle=kaiming}
-"""
-
-APPENDICES = {"TWO-SCALE.md": ("appendix-a", "Appendix A", "英文全文附录 A"),
-              "EQUAL-WEIGHTS.md": ("appendix-b", "Appendix B", "英文全文附录 B")}
+APPENDICES = {"TWO-SCALE.md": ("appendix-a", "Appendix A"),
+              "EQUAL-WEIGHTS.md": ("appendix-b", "Appendix B")}
 
 
-def edition_source(lang, pandoc):
-    chinese = lang == "zh"
-    source = ROOT / ("PAPER.zh-CN.md" if chinese else "PAPER.md")
+def edition_source(pandoc):
+    source = ROOT / "PAPER.md"
     lines = source.read_text(encoding="utf-8").splitlines()
     title = lines[0].removeprefix("# ").strip()
-    # The front matter may begin with a bold author byline after the title.
+    # An optional italic subtitle precedes the bold byline in the front matter.
     start = next(i for i, line in enumerate(lines) if line.startswith("## "))
-    byline = re.match(r"\*\*([^*\n]+)\*\*(?:\n|$)", "\n".join(lines[1:start]).lstrip())
+    front_matter = "\n".join(lines[1:start]).lstrip()
+    subtitle_line = re.match(r"\*([^*\n]+)\*\n", front_matter)
+    subtitle = subtitle_line[1] if subtitle_line else ""
+    if subtitle_line:
+        front_matter = front_matter[subtitle_line.end():].lstrip()
+    byline = re.match(r"\*\*([^*\n]+)\*\*(?:\n|$)", front_matter)
     author = byline[1] if byline else ""
     body = "\n".join(lines[start:]) + "\n"
     body = re.sub(r"\\\x60([A-Za-z][A-Za-z0-9_.]+)\\\x60", lambda m: "\x60"+m[1]+"\x60", body)
-    if not chinese:
-        body = re.sub(r"^(## Appendix ([AB])\.[^\n]*)$", lambda m: f"{m[1]} {{#appendix-{m[2].lower()}}}", body,
-                      flags=re.MULTILINE)
+    body = re.sub(r"^(## Appendix ([AB])\.[^\n]*)$", lambda m: f"{m[1]} {{#appendix-{m[2].lower()}}}", body,
+                  flags=re.MULTILINE)
 
     def reference(match):
         label, path = match.groups()
         if path.startswith(("https://", "http://", "#")):
             return match[0]
         if path in APPENDICES:
-            anchor, name, translation = APPENDICES[path]
-            return translation if chinese else f"[{name}](#{anchor})"
-        if path == "PAPER.md" and chinese:
-            return "英文全文"
-        return f"{label}（配套文件 \x60{path}\x60）" if chinese else f"{label} (companion file \x60{path}\x60)"
+            anchor, name = APPENDICES[path]
+            return f"[{name}](#{anchor})"
+        return f"{label} (companion file \x60{path}\x60)"
 
     body = re.sub(r"(?<!!)\[([^\]\n]+)\]\(([^)\s]+)\)", reference, body)
     body = re.sub(r"^!\[[^\n]*\]\(figures/(.+)\.png\)\s*$",
@@ -91,34 +84,27 @@ def edition_source(lang, pandoc):
     latex = subprocess.run([pandoc, *flags], input=body, encoding="utf-8", stdout=subprocess.PIPE,
                            check=True).stdout
     latex = latex.replace("≥", r"\ensuremath{\geq}").replace("≤", r"\ensuremath{\leq}")
+    # Keep the comparison table and its caption on the same page.
+    energy_table = (r"(\\textbf\{Table 1\.\}[^\n]*\n\n\{\\def\\LTcaptype[^\n]*\n"
+                    r"\\begin\{longtable\}.*?\\end\{longtable\}\n\})")
+    latex = re.sub(energy_table, r"\\noindent\\begin{minipage}{\\linewidth}\n\1\n\\end{minipage}\\par",
+                   latex, count=1, flags=re.DOTALL)
     # Keep the explanation of the two panels on the same page as the vector figure.
     latex = re.sub(r"(\\begin\{center\}\s*\\includegraphics.+?\\end\{center\})\s*\n\s*\n([^\n]+)",
                    lambda m: "\\noindent\\begin{minipage}{\\linewidth}\n" + m[1] +
                    "\n{\\small " + m[2] + "\\par}\n\\end{minipage}\\par",latex,flags=re.DOTALL)
     # The Markdown title occupied h1. In book-like Pandoc output h2=section.
-    date = "中文速读稿 · 2026 年 11 月 29 日" if chinese else "Research manuscript · 29 November 2026"
-    if chinese:
-        latex = latex.replace(r"\includegraphics[width=\linewidth]",r"\includegraphics[width=0.93\linewidth]")
-    preamble = PREAMBLE
-    if chinese:
-        preamble = preamble.replace(r"\setlength{\parskip}{0.38em", r"\setlength{\parskip}{0.25em")
-    else:
-        preamble = preamble.replace("left=24mm,right=24mm,top=21mm,bottom=22mm",
-                                    "left=23mm,right=23mm,top=20mm,bottom=20mm")
+    date = "Research manuscript · 30 November 2026"
     printed_author = f"{{\\large {author}\\par}}\n\\vspace{{0.25em}}\n" if author else ""
-    prepared = (preamble.replace("LANGUAGE", (CHINESE+"\n" if chinese else "") + r"\linespread{0.965}")
-                .replace("pdfauthor={}", f"pdfauthor={{{author}}}").replace("BYLINE", printed_author)
-                .replace("TITLESIZE","21.5" if chinese else "24").replace("TITLE",title).replace("EDITION",date))
+    printed_subtitle = f"{{\\raggedright\\fontsize{{13}}{{16}}\\selectfont {subtitle}\\par}}\n\\vspace{{0.4em}}\n" if subtitle else ""
+    prepared = (PREAMBLE.replace("pdfauthor={}", f"pdfauthor={{{author}}}").replace("SUBTITLE", printed_subtitle)
+                .replace("BYLINE", printed_author).replace("SUBJECT", subtitle or "Five-point energy minimization on the sphere")
+                .replace("TITLE",title).replace("EDITION",date))
     if "OpenAI Codex" not in body:
-        if chinese:
-            disclosure = ("\n\\section*{AI 使用说明}\n研究过程中使用了 OpenAI Codex 辅助文献检索、"
-                          "推导、数学形式化及手稿撰写。本文所报告的验证范围见正文和配套验证记录。"
-                          "此版本尚未列出投稿作者。\n")
-        else:
-            disclosure = ("\n\\section*{AI assistance}\nOpenAI Codex assisted with literature searches, "
-                          "mathematical derivations, formal verification and drafting. The manuscript "
-                          "and accompanying verification record specify the scope of the checks. "
-                          "Submission authorship has not been supplied for this edition.\n")
+        disclosure = ("\n\\section*{AI assistance}\nOpenAI Codex assisted with literature searches, "
+                      "mathematical derivations, formal verification and drafting. The manuscript "
+                      "and accompanying verification record specify the scope of the checks. "
+                      "Submission authorship has not been supplied for this edition.\n")
         latex += disclosure
     return prepared + latex + "\n\\end{document}\n"
 
@@ -128,18 +114,16 @@ def main():
     parser.add_argument("--pandoc", default="pandoc")
     parser.add_argument("--tectonic", default="tectonic")
     parser.add_argument("--tex-only", action="store_true")
-    parser.add_argument("--lang", choices=["en","zh","both"], default="both")
+    parser.add_argument("--lang", choices=["en"], default="en")
     args = parser.parse_args()
-    editions = ["en","zh"] if args.lang == "both" else [args.lang]
-    for lang in editions:
-        destination = ROOT / lang
-        destination.mkdir(exist_ok=True)
-        tex = destination / "paper.tex"
-        tex.write_text(edition_source(lang,args.pandoc), encoding="utf-8")
-        if not args.tex_only:
-            with tempfile.TemporaryDirectory() as temporary:
-                subprocess.run([args.tectonic,"--keep-logs","--outdir",temporary,tex.name],cwd=destination,check=True)
-                shutil.copyfile(Path(temporary)/"paper.pdf", destination/"paper.pdf")
+    destination = ROOT / args.lang
+    destination.mkdir(exist_ok=True)
+    tex = destination / "paper.tex"
+    tex.write_text(edition_source(args.pandoc), encoding="utf-8")
+    if not args.tex_only:
+        with tempfile.TemporaryDirectory() as temporary:
+            subprocess.run([args.tectonic,"--keep-logs","--outdir",temporary,tex.name],cwd=destination,check=True)
+            shutil.copyfile(Path(temporary)/"paper.pdf", destination/"paper.pdf")
 
 
 if __name__ == "__main__":

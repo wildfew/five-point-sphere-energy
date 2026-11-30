@@ -3,12 +3,65 @@
     "Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)"
   ],
   "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "scope": "static",
+  "targets": [
+    "All"
+  ],
   "runs": [
+    {
+      "source": "All.lean",
+      "sha256": "ffcaae96b1f8c3cbdff5ccf8a3506d3f4805f7344a834b47b66476bd329db58a",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/All.olean",
+        "All.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "Attainment.lean",
+      "sha256": "30498e7db5791cf69819f7956ad877cbafe58c7ebe8cebb8797cac044e886005",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/Attainment.olean",
+        "Attainment.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveAttainment.eventually_attained' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveAttainment.attained_of_trial' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "CompactFive.lean",
+      "sha256": "50609abd9d797baaf8674b142c27480927955ba8cf8eecdf771f97f958dac98e",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/CompactFive.olean",
+        "CompactFive.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveScale.energy_dominates_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveScale.compact_gram' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
     {
       "source": "CompletelyMonotone.lean",
       "sha256": "634c9d5423b739b89458cdfb2028e4dd2a5da5efa24a1fcc136310b84b27736a",
       "command": [
         "lean",
+        "-j1",
         "-o",
         "<clean-build>/CompletelyMonotone.olean",
         "CompletelyMonotone.lean"
@@ -20,10 +73,980 @@
       "audit_errors": []
     },
     {
+      "source": "Counterexample.lean",
+      "sha256": "1471b4c2d27e1e8001ba4158439cf99ca18d28c3dfda7d5086cdf38f0eb93ade",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/Counterexample.olean",
+        "Counterexample.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveCounterexample.geometric_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "EndpointRecovery.lean",
+      "sha256": "82bc9d7d61008f36608d71431cec178f1a12581e316aa193d3f17e78016fc301",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/EndpointRecovery.olean",
+        "EndpointRecovery.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveScale.subcritical_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveScale.supercritical_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteAngles.lean",
+      "sha256": "0493f63f219573260191120089ea5ccc2c3c5b0c724f59837f5dfa0e3413ce7f",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteAngles.olean",
+        "FiniteAngles.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteAngles.depth_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteAngles.core_angles' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteAttainment.lean",
+      "sha256": "4e12b842e0e24290cdd3ad6432445f166aef8103276653d9ec9a0b6223c61e98",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteAttainment.olean",
+        "FiniteAttainment.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteAttainment.lean:23:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiniteAttainment.exists_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCongruence.lean",
+      "sha256": "3a46818ecc5072148319fef7dc01908a1db380588500da36d5be190b40dd3644",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCongruence.olean",
+        "FiniteCongruence.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteCongruence.lean:27:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiniteCore.core_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCore.lean",
+      "sha256": "d2daacc2b715c07e0bf9e109177108a8fade13f34f3b9f1bc9cd2ac64498488c",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCore.olean",
+        "FiniteCore.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCore.physical_core' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverActualData.lean",
+      "sha256": "5cc26d072a7fe32b499ea254bd9eab2d37264937bfe61c193e8237bd0c0c67ab",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverActualData.olean",
+        "FiniteCoverActualData.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCover.mapped_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverArithmetic.lean",
+      "sha256": "91d496da4b14767c83dd91231744bd3219d9157c1b31796f98b6612b680176f4",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverArithmetic.olean",
+        "FiniteCoverArithmetic.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverBounds.lean",
+      "sha256": "3785258d5e778fedc8aa0dc9e62a1596d557da54d0c8f8c1334055f737e0f2c2",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverBounds.olean",
+        "FiniteCoverBounds.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverCache.lean",
+      "sha256": "02a15924bdd3e5b7d475b68305ecd6d7abb3c20cb6f04c451b651a424bd221b2",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverCache.olean",
+        "FiniteCoverCache.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverChart.lean",
+      "sha256": "6b1ad72a92294c07f1366d46ea8e4ad4c96998b23e13b2e2218ad51f5ac00917",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverChart.olean",
+        "FiniteCoverChart.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteCoverChart.lean:37:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverChart.lean:44:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiniteCover.chart_in_root' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteCover.chart_core' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverDomain.lean",
+      "sha256": "36f0ff2acb8954eaffb31d3dee4c044924aa7d177f855c9b9b9056fd5b1e3654",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverDomain.olean",
+        "FiniteCoverDomain.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverError.lean",
+      "sha256": "863f8106170de1b422c3b94a7ee21b5f65b3798982a8c3f8ec7a09249d22e5ad",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverError.olean",
+        "FiniteCoverError.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCover.domainIv_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverFace.lean",
+      "sha256": "87083db28fd8a628675f37d73de28f0ffee668cdbb5913ca8854cb246a063827",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverFace.olean",
+        "FiniteCoverFace.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCover.face_cuts_false' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverHeight.lean",
+      "sha256": "6cab615e3ac0191e4578f46d3185cf93a2422d2f2636521aa583558c4538953c",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverHeight.olean",
+        "FiniteCoverHeight.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCover.heightCorrection_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverHeightMinor.lean",
+      "sha256": "2d1a0e88f3d1158aaae491ae38e86543f5c57607fee11fed653954545c86c2d4",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverHeightMinor.olean",
+        "FiniteCoverHeightMinor.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCover.minor_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverHeightScale.lean",
+      "sha256": "6b1e62ee0a5e90daab408739d2582e72b64e75c965f3957b468e57c3fd6a5ed7",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverHeightScale.olean",
+        "FiniteCoverHeightScale.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverInteraction.lean",
+      "sha256": "47d4833bdf4b477503316ee89a084cb11a69f744b46e93fddb4d3f8c93c45faf",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverInteraction.olean",
+        "FiniteCoverInteraction.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCover.interaction_total' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverInteractionBounds.lean",
+      "sha256": "2cd6b7e9b2a505f1d8ae66c325cbd8ea86fe49b74f4b404c8b84e578fd283b13",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverInteractionBounds.olean",
+        "FiniteCoverInteractionBounds.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverInteractionLeaf.lean",
+      "sha256": "52fddbdf0289ef91276ad98ffe9b349f69c1037c6b69e19ea22b7a36176ce900",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverInteractionLeaf.olean",
+        "FiniteCoverInteractionLeaf.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCover.pole_data_rows' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverInteractionRows.lean",
+      "sha256": "1c5cb4d72027d3840fab720424ce303ee2f367afe3b9cd015c16293725cf1909",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverInteractionRows.olean",
+        "FiniteCoverInteractionRows.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverLeafGeometry.lean",
+      "sha256": "f86e21e7c1e2c705aa9968ab12d178b129dcf5190cfda18c1e4d3c2a9941cbe9",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverLeafGeometry.olean",
+        "FiniteCoverLeafGeometry.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteCoverLeafGeometry.lean:25:13: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverLeafGeometry.lean:32:11: warning: `Int.ofNat_nonneg` has been deprecated: Use `Int.natCast_nonneg` instead",
+        "'FiniteCover.pole_normal_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteCover.height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteCover.face_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverPhysical.lean",
+      "sha256": "c949561e56500e1364e259aadc052882a4de43fa1c7f6dc3170f61636edc1cb3",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverPhysical.olean",
+        "FiniteCoverPhysical.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCover.physical_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverPhysicalGeometry.lean",
+      "sha256": "60d152a526319ed6c1e8cd0bef95e60e964f6130dfc94dc0054f09bd88e96479",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverPhysicalGeometry.olean",
+        "FiniteCoverPhysicalGeometry.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteCoverPhysicalGeometry.lean:34:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverPhysicalGeometry.lean:34:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverPhysicalGeometry.lean:34:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverPhysicalGeometry.lean:36:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverPhysicalGeometry.lean:36:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverPhysicalGeometry.lean:36:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiniteCover.pole_gate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteCover.face_gate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverPotential.lean",
+      "sha256": "dcc0af78510d2bd80d43c9cc917e82edd747ac7ff47b93e85f66b44e55cc1e32",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverPotential.olean",
+        "FiniteCoverPotential.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteCoverPotential.lean:40:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverPotential.lean:41:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverPotential.lean:42:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverPotential.lean:43:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverPotential.lean:44:77: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteCoverPotential.lean:45:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiniteCover.potential_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverReplay.lean",
+      "sha256": "981f91764f07fbabd8a99cc63bb18dd77141f4dbc7add0597a873a57b47a5f2e",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverReplay.olean",
+        "FiniteCoverReplay.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverSupport.lean",
+      "sha256": "f97dbe405467d16cd3943f8ff31405b71d53d43fcc164ca63ec66d0435a4774a",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverSupport.olean",
+        "FiniteCoverSupport.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteCoverSupport.lean:98:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiniteCover.natural_row' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteCover.affine_row' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverSupportSum.lean",
+      "sha256": "3d3a4c2a2534b1144308d7c32c58dc55e0660df07ba33fab4c8ee58cef26c0f9",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverSupportSum.olean",
+        "FiniteCoverSupportSum.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCover.support_base_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverTree.lean",
+      "sha256": "d6aff8b93b435bb70fdf39c11dbfc97c4f9969b963087154e61ea597ef0af76b",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverTree.olean",
+        "FiniteCoverTree.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverTrigData.lean",
+      "sha256": "55d6336628dc70e58fe0df96e56e37780b1b207130a015877a4b9d7483919f19",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverTrigData.olean",
+        "FiniteCoverTrigData.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteCoverVerified.lean",
+      "sha256": "16e2b69a4a7c9c74e78de5707a4774d1bd2ba6d036e7a0bde3398fb0e5635bb7",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteCoverVerified.olean",
+        "FiniteCoverVerified.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteFlatten.lean",
+      "sha256": "40da7efbcd4e6b65d1e174b81c30eaf2d700c1cabdaf6c16c099ee25d990f5a7",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteFlatten.olean",
+        "FiniteFlatten.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteFlatten.height_gap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometry.lean",
+      "sha256": "389f3156894abe24be95aedb67c7216e2b6ae59f2952f764b4e06a975e7a3c43",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometry.olean",
+        "FiniteGeometry.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteGeometry.radon_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteGeometry.correlations_lt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteGeometry.longest_chord' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryAngles.lean",
+      "sha256": "da402e8cbdc0c9a4a608af1fba637e9cf7fcb1fd2823146b6fc058f310ff5579",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryAngles.olean",
+        "FiniteGeometryAngles.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteGeometryAngles.normalise' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryChart.lean",
+      "sha256": "d4f65efc81b924e8161893556273d51175a4e602cf2cfba64fb60b147b664897",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryChart.olean",
+        "FiniteGeometryChart.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteGeometry.polarChart_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryCoverage.lean",
+      "sha256": "d3954c83b33dfe9feff9846bf19b6971a6260b3828d1c28652f701b67f6ff894",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryCoverage.olean",
+        "FiniteGeometryCoverage.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteGeometryCoverage.lean:110:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteGeometryCoverage.lean:115:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiniteGeometry.rootChart_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteGeometry.RootChart.energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryFrame.lean",
+      "sha256": "a6e0c87227d1620a44a53a01405c4619fded6163ddaa9ea9fb1d6015d6add7dc",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryFrame.olean",
+        "FiniteGeometryFrame.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteGeometryFrame.pole_frame' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteGeometryFrame.equatorial_chart' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryLinearization.lean",
+      "sha256": "e696d7de519d5bd45e6f73bbe9fa31850f2760f2a8fad7b89fe6420da812a0b3",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryLinearization.olean",
+        "FiniteGeometryLinearization.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteGeometryLinearization.lean:38:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteGeometryLinearization.lean:38:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteGeometryLinearization.lean:81:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiniteGeometryTrig.sin_linear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteGeometryTrig.cos_radial' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryResiduals.lean",
+      "sha256": "6a88b8ce58376cf557718343ee290fc9159626b1f51f271e0c226d8dfd5c4352",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryResiduals.olean",
+        "FiniteGeometryResiduals.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteGeometryResiduals.lean:60:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteGeometryResiduals.lean:64:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteGeometryResiduals.lean:71:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteGeometryResiduals.lean:75:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteGeometryResiduals.lean:79:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteGeometryResiduals.lean:84:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiniteGeometryTaylor.residuals' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometrySeries.lean",
+      "sha256": "5d2ea0f5b7755f244e4a9d19cf84d4dd57469ba9efd32e65dbad6c0b9c1828d6",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometrySeries.olean",
+        "FiniteGeometrySeries.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteGeometryTrig.cos_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteGeometryTrig.sin_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryTaylor.lean",
+      "sha256": "61bb83a15f3d9da3218869a1966c5895368b521f30f0defd9969cdb6614df07f",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryTaylor.olean",
+        "FiniteGeometryTaylor.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteGeometryTaylor.taylorData_valid' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryTaylorDomain.lean",
+      "sha256": "b5de76133888e2d6421f6b50ec97b400653a820e3bae34c979fdabe8124dad76",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryTaylorDomain.olean",
+        "FiniteGeometryTaylorDomain.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteGeometryTaylor.midpoint_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryTaylorRounding.lean",
+      "sha256": "63549058569c0dae3fd2b04a4a66cbe07796cc108a31a2420b1c9f949d778aae",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryTaylorRounding.olean",
+        "FiniteGeometryTaylorRounding.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryTaylorSpec.lean",
+      "sha256": "84f41303eb74b55e64890eacf07a203e102db36fadad59ffb32b5319feab5c1f",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryTaylorSpec.olean",
+        "FiniteGeometryTaylorSpec.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGeometryTrig.lean",
+      "sha256": "ac837fc8e075a95ac1fde4fef43736d7406dc5e3dc95836c419ac0ab53ea3a6e",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGeometryTrig.olean",
+        "FiniteGeometryTrig.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteGeometryTrig.sincos_valid' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGlobal.lean",
+      "sha256": "8825c067009f8410cb17e698bd497466f20f498c297824d58608c79b32ce51f0",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGlobal.olean",
+        "FiniteGlobal.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveFiniteGlobal.exterior_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveFiniteGlobal.classification_of_tree' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteGlobalAssembly.lean",
+      "sha256": "0845b05eacf05fd8b979e33ccc94df07aaaa763dce8605ea9bb2ea34f44022bb",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteGlobalAssembly.olean",
+        "FiniteGlobalAssembly.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveFiniteGlobal.classification_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteLocalAnalysis.lean",
+      "sha256": "176fb173d11345987a47447d95880c6fedf621b56fc5c15f67233ff46ebb5980",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteLocalAnalysis.olean",
+        "FiniteLocalAnalysis.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteLocalBasin.lean",
+      "sha256": "a7a0c9e96cdf52bb5b1661eaee23e0e8c0114c29f146c364fbd0283f9685f0f5",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteLocalBasin.olean",
+        "FiniteLocalBasin.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveFiniteLocal.core_strict_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveFiniteLocal.core_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveFiniteLocal.core_unique_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteLocalModel.lean",
+      "sha256": "6736521c09c2442d9ce9ac77934f4cc69083f19f6968032d9f2303d97e6bb35e",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteLocalModel.olean",
+        "FiniteLocalModel.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteLocalNumbers.lean",
+      "sha256": "78a0fee61ec99396b8201cf48e442a19ab8460b72faa5972b14d434dfd8fc7c6",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteLocalNumbers.olean",
+        "FiniteLocalNumbers.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteLocalRoot.lean",
+      "sha256": "efe0724f9fa03b2b917d208b6ce2c62742275cff703ab621643a2374a7e44777",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteLocalRoot.olean",
+        "FiniteLocalRoot.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveFiniteLocal.existsUnique_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveFiniteLocal.rootConfig_value' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveFiniteLocal.root_below_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteRotation.lean",
+      "sha256": "9130749b7eb96b7f6b8b14f38f974c936ad20dcf6d8e224192d6a189392d2614",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteRotation.olean",
+        "FiniteRotation.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteCore.energy_of_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteCore.rotation_of_gram' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteTransverse.lean",
+      "sha256": "b96065d7a5e0bc47348fbf085f1bbd4544f51b40ae616d5e955ccf7653292be5",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteTransverse.olean",
+        "FiniteTransverse.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "FiniteTransverse.lean:18:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteTransverse.lean:26:90: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "FiniteTransverse.lean:27:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiniteTransverse.pole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteTransverse.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteTransverse.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteTransverse.pair_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "FiniteTrial.lean",
+      "sha256": "bf3090a1e2d9ce368571530e823b858c37b35533478bd7b57d4558d405ab003e",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/FiniteTrial.olean",
+        "FiniteTrial.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiniteTrial.physical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteTrial.previous_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiniteTrial.improves_previous' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
       "source": "Five.lean",
       "sha256": "2187310f1bdc6ec4c023e46ecaa2bea3a189a6442dd40eb39175751cbfa5cdce",
       "command": [
         "lean",
+        "-j1",
         "-o",
         "<clean-build>/Five.olean",
         "Five.lean"
@@ -39,6 +1062,7 @@
       "sha256": "a2737eff655788fca8c35082e12cdda3cccc2bbbae109c316027a848ff093886",
       "command": [
         "lean",
+        "-j1",
         "-o",
         "<clean-build>/FiveRiesz.olean",
         "FiveRiesz.lean"
@@ -54,10 +1078,27 @@
       "audit_errors": []
     },
     {
+      "source": "GeometryLimit.lean",
+      "sha256": "cf719d81ddc11db1477ff88f714d580d80b6e798d5bde3cfa2734ae197655de0",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/GeometryLimit.olean",
+        "GeometryLimit.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FivePointLimitGeometry.square_patch_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
       "source": "GeometryLimitClassification.lean",
       "sha256": "7081bc851eb0c6a46d34d32335a43e9844997be1e476460f83786e64333d9629",
       "command": [
         "lean",
+        "-j1",
         "-o",
         "<clean-build>/GeometryLimitClassification.olean",
         "GeometryLimitClassification.lean"
@@ -71,387 +1112,39 @@
       "audit_errors": []
     },
     {
-      "source": "PhaseCore.lean",
-      "sha256": "8ef851b7501a74b48fc342954e2fd04f14d4dfdce62461e13a3bc50bb9e53b98",
+      "source": "GlobalFive.lean",
+      "sha256": "c78dbbcab0ff90979a1a4d1d6fb1341a83d3404c0c660372367271ee1b1866b5",
       "command": [
         "lean",
+        "-j1",
         "-o",
-        "<clean-build>/PhaseCore.olean",
-        "PhaseCore.lean"
+        "<clean-build>/GlobalFive.olean",
+        "GlobalFive.lean"
       ],
       "exit_code": 0,
       "output": [
-        "'FivePhase.unequal_stationary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        "'FiveGlobal.critical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveGlobal.subcritical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveGlobal.supercritical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveGlobal.equal_weights' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ],
       "audit_errors": []
     },
     {
-      "source": "PhaseRoot.lean",
-      "sha256": "58f0b9329b5404c14df8ca20c62a184bdee4a8f61d34e069b470dcc7f70573f3",
+      "source": "GroundBranches.lean",
+      "sha256": "870d3259d3d9d1a4f9f0afeaa0f20eaea8fd379508e50a2c89bf41c7578bee93",
       "command": [
         "lean",
+        "-j1",
         "-o",
-        "<clean-build>/PhaseRoot.olean",
-        "PhaseRoot.lean"
+        "<clean-build>/GroundBranches.olean",
+        "GroundBranches.lean"
       ],
       "exit_code": 0,
       "output": [
-        "'FivePhase.root_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "SphereFive.lean",
-      "sha256": "86ad15931222c90eccc44503818b4f34e41114c699b4425d054f02b293000f95",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/SphereFive.olean",
-        "SphereFive.lean"
-      ],
-      "exit_code": 0,
-      "output": [],
-      "audit_errors": []
-    },
-    {
-      "source": "Counterexample.lean",
-      "sha256": "1471b4c2d27e1e8001ba4158439cf99ca18d28c3dfda7d5086cdf38f0eb93ade",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/Counterexample.olean",
-        "Counterexample.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveCounterexample.geometric_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "GeometryLimit.lean",
-      "sha256": "cf719d81ddc11db1477ff88f714d580d80b6e798d5bde3cfa2734ae197655de0",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/GeometryLimit.olean",
-        "GeometryLimit.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FivePointLimitGeometry.square_patch_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "KernelLimit.lean",
-      "sha256": "6328c9276f47d4691b5895d6d41e3b3932d2b40ef282d177527fc6ced4c88c2d",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/KernelLimit.olean",
-        "KernelLimit.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveScale.Kernel.finite' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveScale.Kernel.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "PhaseBracket.lean",
-      "sha256": "382590e0090dd2e9104bf95ae0f9a2de0ee1c5e3049d494b87b8824d2cefcb36",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/PhaseBracket.olean",
-        "PhaseBracket.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FivePhase.certified_crossing_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "PhaseMinimum.lean",
-      "sha256": "c73bdd877d63b4bbc5ed636d5db5ca37321c1e5536cc610efa9b4977110176f6",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/PhaseMinimum.olean",
-        "PhaseMinimum.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FivePhase.ground_eq_min_square_ten' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "PhysicalPotential.lean",
-      "sha256": "21ed964626b4bffe153d8d41e8a3364d162ee4c90e500b1eed3e93b55c158f15",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/PhysicalPotential.olean",
-        "PhysicalPotential.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FivePhysical.five_point_conjecture_fails' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "PhaseTransition.lean",
-      "sha256": "2b1bad06bc87fa152f9c0b07075a4de39caef7d323fc1e1746579680a6025cb8",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/PhaseTransition.olean",
-        "PhaseTransition.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FivePhase.unique_phase_transition' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "PhysicalKernel.lean",
-      "sha256": "b0cedd5c5df30a1553e1669238cb7c857b125bdb385be9b9069798e88cb92d76",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/PhysicalKernel.olean",
-        "PhysicalKernel.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveScale.gaussian_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveScale.riesz_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "Recovery.lean",
-      "sha256": "55cf6e9a9b903a66978ba6f788f8c2145bba99656bad294dc623e9bc7df36e0c",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/Recovery.olean",
-        "Recovery.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveScale.critical_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "TriangleLimit.lean",
-      "sha256": "d9a66f74f599990f1c7266674063d3a653290ce02dc5f5d9a60822a0ac32dbd4",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/TriangleLimit.olean",
-        "TriangleLimit.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveTriangle.strictWeight' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveTriangle.scaledPatch' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveTriangle.triangleLimit' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveTriangle.triangleFromCenteredLimit' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "WeightInterval.lean",
-      "sha256": "d7f18fdcbc0dbe8b176da8064dbe99ae89ccfc37268e34946baf5c0f77ddd4cc",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/WeightInterval.olean",
-        "WeightInterval.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveWeightInterval.physicalInterval' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "EndpointRecovery.lean",
-      "sha256": "82bc9d7d61008f36608d71431cec178f1a12581e316aa193d3f17e78016fc301",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/EndpointRecovery.olean",
-        "EndpointRecovery.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveScale.subcritical_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveScale.supercritical_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "PhaseSlope.lean",
-      "sha256": "bfa5ab2160e8ac0e057e12a987fd36be37a65efab550234e0a243aff1894ce2f",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/PhaseSlope.olean",
-        "PhaseSlope.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FivePhase.distinct_one_sided_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "GroundUpper.lean",
-      "sha256": "8cb0f0480c22ec5af9e8709d9cf32081fc37bd971bddf0f07180c7dd255a9487",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/GroundUpper.olean",
-        "GroundUpper.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveScale.critical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveScale.subcritical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveScale.supercritical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "PhaseOptimizers.lean",
-      "sha256": "fb9c0bfe5abae3d6d643bfeb9469bdb7fe31fc33b994ba4c7bb4e6bd53935803",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/PhaseOptimizers.olean",
-        "PhaseOptimizers.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FivePhase.finite_attainment_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "CompactFive.lean",
-      "sha256": "50609abd9d797baaf8674b142c27480927955ba8cf8eecdf771f97f958dac98e",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/CompactFive.olean",
-        "CompactFive.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveScale.energy_dominates_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveScale.compact_gram' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "PhasePhysical.lean",
-      "sha256": "09aef25ebb0123f892c0a1937284c2fd2694f81db96880d1e44bf2924bba6fcf",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/PhasePhysical.olean",
-        "PhasePhysical.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FivePhase.physical_first_order_transition' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FivePhase.physical_finite_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "SquareLimit.lean",
-      "sha256": "bbeeae29f1dd2c6fece88392b74ebaeaa23db986408589f3b1e1979dc039195f",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/SquareLimit.olean",
-        "SquareLimit.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "Try this:",
-        "  ring_nf",
-        "  ",
-        "  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.",
-        "    ",
-        "  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead."
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "RelabelFive.lean",
-      "sha256": "105065f8c2e2dc43b24b269a92d6f19a1b51f3d790ed091608f2c7f777d02d05",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/RelabelFive.olean",
-        "RelabelFive.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveScale.relabel_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveScale.relabel_valid' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "SquareScaling.lean",
-      "sha256": "35ae7135bcf46739ecc136f1917cdd51fc60d9762a9a164edab76ffba9ae2874",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/SquareScaling.olean",
-        "SquareScaling.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "SquareScaling.lean:91:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
-        "",
-        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
-        "'FiveSquareScaling.matched_hard_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveSquareScaling.hard_negative_part' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveSquareScaling.soft_pole_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
-      ],
-      "audit_errors": []
-    },
-    {
-      "source": "TriangleFrame.lean",
-      "sha256": "45fb99c1be24579855a35b11ba67f132fe7643dc7d355a877d92781bb322cf08",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/TriangleFrame.olean",
-        "TriangleFrame.lean"
-      ],
-      "exit_code": 0,
-      "output": [
-        "'FiveTriangleFrame.explicitFoot' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveTriangleFrame.nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveTriangleFrame.continuousFrame' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveTriangleFrame.triangleBranch' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveTriangleFrame.combinedGap' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveTriangleFrame.triangleCritical' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveTriangleFrame.triangleSubcritical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        "'FiveBranches.critical_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveBranches.subcritical_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveBranches.supercritical_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ],
       "audit_errors": []
     },
@@ -460,6 +1153,7 @@
       "sha256": "a8dd3f9a8b5565c8009736150a8f15182f2b19cac664b4f42087671d06352c62",
       "command": [
         "lean",
+        "-j1",
         "-o",
         "<clean-build>/GroundLimit.olean",
         "GroundLimit.lean"
@@ -481,20 +1175,293 @@
       "audit_errors": []
     },
     {
-      "source": "SquarePatchLower.lean",
-      "sha256": "5b69fdda9c2291026591a5224ff89bc6161b3401dfea5458b2c530f5c85f913f",
+      "source": "GroundUpper.lean",
+      "sha256": "8cb0f0480c22ec5af9e8709d9cf32081fc37bd971bddf0f07180c7dd255a9487",
       "command": [
         "lean",
+        "-j1",
         "-o",
-        "<clean-build>/SquarePatchLower.olean",
-        "SquarePatchLower.lean"
+        "<clean-build>/GroundUpper.olean",
+        "GroundUpper.lean"
       ],
       "exit_code": 0,
       "output": [
-        "'FiveSquarePatch.critical' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveSquarePatch.subcritical' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveSquarePatch.supercritical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        "'FiveScale.critical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveScale.subcritical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveScale.supercritical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ],
+      "audit_errors": []
+    },
+    {
+      "source": "KernelLimit.lean",
+      "sha256": "6328c9276f47d4691b5895d6d41e3b3932d2b40ef282d177527fc6ced4c88c2d",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/KernelLimit.olean",
+        "KernelLimit.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveScale.Kernel.finite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveScale.Kernel.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "PhaseBracket.lean",
+      "sha256": "382590e0090dd2e9104bf95ae0f9a2de0ee1c5e3049d494b87b8824d2cefcb36",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/PhaseBracket.olean",
+        "PhaseBracket.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FivePhase.certified_crossing_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "PhaseCore.lean",
+      "sha256": "8ef851b7501a74b48fc342954e2fd04f14d4dfdce62461e13a3bc50bb9e53b98",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/PhaseCore.olean",
+        "PhaseCore.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FivePhase.unequal_stationary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "PhaseMinimum.lean",
+      "sha256": "c73bdd877d63b4bbc5ed636d5db5ca37321c1e5536cc610efa9b4977110176f6",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/PhaseMinimum.olean",
+        "PhaseMinimum.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FivePhase.ground_eq_min_square_ten' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "PhaseOptimizers.lean",
+      "sha256": "fb9c0bfe5abae3d6d643bfeb9469bdb7fe31fc33b994ba4c7bb4e6bd53935803",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/PhaseOptimizers.olean",
+        "PhaseOptimizers.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FivePhase.finite_attainment_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "PhasePhysical.lean",
+      "sha256": "09aef25ebb0123f892c0a1937284c2fd2694f81db96880d1e44bf2924bba6fcf",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/PhasePhysical.olean",
+        "PhasePhysical.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FivePhase.physical_first_order_transition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FivePhase.physical_finite_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "PhaseRoot.lean",
+      "sha256": "58f0b9329b5404c14df8ca20c62a184bdee4a8f61d34e069b470dcc7f70573f3",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/PhaseRoot.olean",
+        "PhaseRoot.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FivePhase.root_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "PhaseSlope.lean",
+      "sha256": "bfa5ab2160e8ac0e057e12a987fd36be37a65efab550234e0a243aff1894ce2f",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/PhaseSlope.olean",
+        "PhaseSlope.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FivePhase.distinct_one_sided_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "PhaseTransition.lean",
+      "sha256": "2b1bad06bc87fa152f9c0b07075a4de39caef7d323fc1e1746579680a6025cb8",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/PhaseTransition.olean",
+        "PhaseTransition.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FivePhase.unique_phase_transition' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "PhysicalKernel.lean",
+      "sha256": "b0cedd5c5df30a1553e1669238cb7c857b125bdb385be9b9069798e88cb92d76",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/PhysicalKernel.olean",
+        "PhysicalKernel.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveScale.gaussian_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveScale.riesz_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "PhysicalPotential.lean",
+      "sha256": "21ed964626b4bffe153d8d41e8a3364d162ee4c90e500b1eed3e93b55c158f15",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/PhysicalPotential.olean",
+        "PhysicalPotential.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FivePhysical.five_point_conjecture_fails' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "Recovery.lean",
+      "sha256": "55cf6e9a9b903a66978ba6f788f8c2145bba99656bad294dc623e9bc7df36e0c",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/Recovery.olean",
+        "Recovery.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveScale.critical_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "RelabelFive.lean",
+      "sha256": "105065f8c2e2dc43b24b269a92d6f19a1b51f3d790ed091608f2c7f777d02d05",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/RelabelFive.olean",
+        "RelabelFive.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveScale.relabel_energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveScale.relabel_valid' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "ShapeBridge.lean",
+      "sha256": "59cc3612a5a88b6d433a205c90bd18835b5786ae2f7aeeb455b3e01c737bcecd",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/ShapeBridge.olean",
+        "ShapeBridge.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveShapes.classify' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "ShapeDefs.lean",
+      "sha256": "f43d5561771f70e2c4fefb3f49ccd515dac1d7fbe143855ae1454a24071fcefe",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/ShapeDefs.olean",
+        "ShapeDefs.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
+      "audit_errors": []
+    },
+    {
+      "source": "ShapeReduction.lean",
+      "sha256": "79a33db360cd2196dd7892962718f5fcebf6ab478bad0a78bb6db77c055d0c52",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/ShapeReduction.olean",
+        "ShapeReduction.lean"
+      ],
+      "exit_code": 0,
+      "output": [
+        "'FiveShapes.classify_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "audit_errors": []
+    },
+    {
+      "source": "SphereFive.lean",
+      "sha256": "86ad15931222c90eccc44503818b4f34e41114c699b4425d054f02b293000f95",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "<clean-build>/SphereFive.olean",
+        "SphereFive.lean"
+      ],
+      "exit_code": 0,
+      "output": [],
       "audit_errors": []
     },
     {
@@ -502,6 +1469,7 @@
       "sha256": "7d52fe0060a483e03ccfa4b4b3eddcc0c90845765ee5467429c7aa911f997ec2",
       "command": [
         "lean",
+        "-j1",
         "-o",
         "<clean-build>/SquareFrame.olean",
         "SquareFrame.lean"
@@ -520,32 +1488,24 @@
       "audit_errors": []
     },
     {
-      "source": "Attainment.lean",
-      "sha256": "30498e7db5791cf69819f7956ad877cbafe58c7ebe8cebb8797cac044e886005",
+      "source": "SquareLimit.lean",
+      "sha256": "bbeeae29f1dd2c6fece88392b74ebaeaa23db986408589f3b1e1979dc039195f",
       "command": [
         "lean",
+        "-j1",
         "-o",
-        "<clean-build>/Attainment.olean",
-        "Attainment.lean"
+        "<clean-build>/SquareLimit.olean",
+        "SquareLimit.lean"
       ],
       "exit_code": 0,
       "output": [
-        "'FiveAttainment.eventually_attained' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveAttainment.attained_of_trial' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        "Try this:",
+        "  ring_nf",
+        "  ",
+        "  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.",
+        "    ",
+        "  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead."
       ],
-      "audit_errors": []
-    },
-    {
-      "source": "ShapeDefs.lean",
-      "sha256": "f43d5561771f70e2c4fefb3f49ccd515dac1d7fbe143855ae1454a24071fcefe",
-      "command": [
-        "lean",
-        "-o",
-        "<clean-build>/ShapeDefs.olean",
-        "ShapeDefs.lean"
-      ],
-      "exit_code": 0,
-      "output": [],
       "audit_errors": []
     },
     {
@@ -553,6 +1513,7 @@
       "sha256": "e624cadb989b987d9f8e7c13af8aba6702e89111430d180f7b83c6dd7cec333d",
       "command": [
         "lean",
+        "-j1",
         "-o",
         "<clean-build>/SquareOrientation.olean",
         "SquareOrientation.lean"
@@ -564,81 +1525,99 @@
       "audit_errors": []
     },
     {
-      "source": "GroundBranches.lean",
-      "sha256": "870d3259d3d9d1a4f9f0afeaa0f20eaea8fd379508e50a2c89bf41c7578bee93",
+      "source": "SquarePatchLower.lean",
+      "sha256": "5b69fdda9c2291026591a5224ff89bc6161b3401dfea5458b2c530f5c85f913f",
       "command": [
         "lean",
+        "-j1",
         "-o",
-        "<clean-build>/GroundBranches.olean",
-        "GroundBranches.lean"
+        "<clean-build>/SquarePatchLower.olean",
+        "SquarePatchLower.lean"
       ],
       "exit_code": 0,
       "output": [
-        "'FiveBranches.critical_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveBranches.subcritical_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveBranches.supercritical_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        "'FiveSquarePatch.critical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveSquarePatch.subcritical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveSquarePatch.supercritical' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ],
       "audit_errors": []
     },
     {
-      "source": "ShapeReduction.lean",
-      "sha256": "79a33db360cd2196dd7892962718f5fcebf6ab478bad0a78bb6db77c055d0c52",
+      "source": "SquareScaling.lean",
+      "sha256": "35ae7135bcf46739ecc136f1917cdd51fc60d9762a9a164edab76ffba9ae2874",
       "command": [
         "lean",
+        "-j1",
         "-o",
-        "<clean-build>/ShapeReduction.olean",
-        "ShapeReduction.lean"
+        "<clean-build>/SquareScaling.olean",
+        "SquareScaling.lean"
       ],
       "exit_code": 0,
       "output": [
-        "'FiveShapes.classify_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        "SquareScaling.lean:91:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+        "'FiveSquareScaling.matched_hard_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveSquareScaling.hard_negative_part' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveSquareScaling.soft_pole_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ],
       "audit_errors": []
     },
     {
-      "source": "ShapeBridge.lean",
-      "sha256": "59cc3612a5a88b6d433a205c90bd18835b5786ae2f7aeeb455b3e01c737bcecd",
+      "source": "TriangleFrame.lean",
+      "sha256": "45fb99c1be24579855a35b11ba67f132fe7643dc7d355a877d92781bb322cf08",
       "command": [
         "lean",
+        "-j1",
         "-o",
-        "<clean-build>/ShapeBridge.olean",
-        "ShapeBridge.lean"
+        "<clean-build>/TriangleFrame.olean",
+        "TriangleFrame.lean"
       ],
       "exit_code": 0,
       "output": [
-        "'FiveShapes.classify' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        "'FiveTriangleFrame.explicitFoot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveTriangleFrame.nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveTriangleFrame.continuousFrame' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveTriangleFrame.triangleBranch' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveTriangleFrame.combinedGap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveTriangleFrame.triangleCritical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveTriangleFrame.triangleSubcritical' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ],
       "audit_errors": []
     },
     {
-      "source": "GlobalFive.lean",
-      "sha256": "c78dbbcab0ff90979a1a4d1d6fb1341a83d3404c0c660372367271ee1b1866b5",
+      "source": "TriangleLimit.lean",
+      "sha256": "d9a66f74f599990f1c7266674063d3a653290ce02dc5f5d9a60822a0ac32dbd4",
       "command": [
         "lean",
+        "-j1",
         "-o",
-        "<clean-build>/GlobalFive.olean",
-        "GlobalFive.lean"
+        "<clean-build>/TriangleLimit.olean",
+        "TriangleLimit.lean"
       ],
       "exit_code": 0,
       "output": [
-        "'FiveGlobal.critical' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveGlobal.subcritical' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveGlobal.supercritical' depends on axioms: [propext, Classical.choice, Quot.sound]",
-        "'FiveGlobal.equal_weights' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        "'FiveTriangle.strictWeight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveTriangle.scaledPatch' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveTriangle.triangleLimit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FiveTriangle.triangleFromCenteredLimit' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ],
       "audit_errors": []
     },
     {
-      "source": "All.lean",
-      "sha256": "c168c352f2e34a82cd5fbf94ce93685285de8fe2b90a2ee4cae076882e7b84a4",
+      "source": "WeightInterval.lean",
+      "sha256": "d7f18fdcbc0dbe8b176da8064dbe99ae89ccfc37268e34946baf5c0f77ddd4cc",
       "command": [
         "lean",
+        "-j1",
         "-o",
-        "<clean-build>/All.olean",
-        "All.lean"
+        "<clean-build>/WeightInterval.olean",
+        "WeightInterval.lean"
       ],
       "exit_code": 0,
-      "output": [],
+      "output": [
+        "'FiveWeightInterval.physicalInterval' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
       "audit_errors": []
     }
   ]

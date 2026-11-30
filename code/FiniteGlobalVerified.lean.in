@@ -1,0 +1,14 @@
+import FiniteGlobal
+import FiniteCoverTotal
+
+namespace FiveFiniteGlobal
+open SphereFive FivePhysical FiveFiniteLocal FiniteCore
+
+/-- Global energy bound for five distinct unit vectors, with the complete equality case. -/
+theorem classification {X : Config} (hv : onSphereDistinct X) :
+    total V rootConfig ≤ total V X ∧
+      (total V X = total V rootConfig ↔ RotationCongruent X rootConfig) :=
+  classification_of_tree FiniteCover.Data.exterior_total hv
+
+#print axioms classification
+end FiveFiniteGlobal

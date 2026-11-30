@@ -1,5 +1,13 @@
 name: Check the mathematical certificates
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full_kernel:
+        description: Replay every exterior leaf inside the Lean kernel on a self-hosted Linux runner
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -7,19 +15,54 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check the Lean module inventory and local import graph
+        run: python3 code/verify_lean.py --check-layout
       - name: Recompute the rational certificate
         run: |
           python3 code/certificate.py > /tmp/five-certificate.json
           python3 -c "import json; assert json.load(open('/tmp/five-certificate.json')) == json.load(open('verification/certificate.json'))"
+      - name: Replay the finite ground-state certificate
+        run: python3 finite/verify.py
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
           use-mathlib-cache: true
           build: true
-      - name: Recheck all declarations in a clean proof directory
-        run: python3 code/verify_lean.py --json /tmp/five-lean.json
+      - name: Check the full compiled-evaluator classification and report its extra axiom
+        run: python3 finite/native/check.py --json /tmp/five-native.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compiled-evaluator-transcript
+          path: /tmp/five-native.json
+      - name: Check every static Lean module in a clean proof directory
+        run: python3 code/verify_lean.py --jobs 2 --json /tmp/five-lean.json
       - uses: actions/upload-artifact@v4
         with:
           name: kernel-transcript
           path: /tmp/five-lean.json
+
+  full-kernel:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_kernel
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 7200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+          build: false
+      - name: Generate the exterior proof and check the global classification
+        working-directory: lean
+        run: |
+          build_dir="$RUNNER_TEMP/five-cover-sources"
+          python3 ../code/finite_cover_shards.py --build-dir "$build_dir"
+          stage=$(python3 ../code/finite_cover_shards.py --build-dir "$build_dir" --print-stage)
+          python3 ../code/verify_lean.py --generated-dir "$stage" --jobs 2 --json "$RUNNER_TEMP/five-full.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-kernel-transcript
+          path: ${{ runner.temp }}/five-full.json
+          if-no-files-found: ignore
 
