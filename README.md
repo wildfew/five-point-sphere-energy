@@ -1,3 +1,9 @@
+# arXiv Endorsement
+If you are willing to endorse my arXiv submission, please visit the following link:
+https://arxiv.org/auth/endorse?x=VG7MO9
+Alternatively, you may use the endorsement code: VG7MO9
+Your support is greatly appreciated — thank you!
+
 # Energy minimization for five points on the sphere
 
 - **Unique finite ground state.** At mixing weight $w=1/3$, the inverse-power mixture with squared-distance exponents $10$ and $64$ has a unique five-point ground state up to proper rotation and relabeling. Its minimum energy is approximately $8.037909620208753$. [Theorem 1a](PAPER.md#the-unique-ground-state-at-finite-exponents) · [Interval proof](finite/README.md)
